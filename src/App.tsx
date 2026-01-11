@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import type { NoteName } from './types/notes';
+import type { ScaleType } from './types/keys';
 import { GUITAR_STRINGS } from './types/tuner';
 import type { GuitarString } from './types/tuner';
 import { calculateAllStringTunings } from './utils/justIntonation';
@@ -7,6 +8,7 @@ import { useAudioInput } from './hooks/useAudioInput';
 import { usePitchDetection } from './hooks/usePitchDetection';
 import { useTuner } from './hooks/useTuner';
 import { KeySelector } from './components/tuner/KeySelector';
+import { ScaleTypeSelector } from './components/tuner/ScaleTypeSelector';
 import { StringSelector } from './components/tuner/StringSelector';
 import { TunerDisplay } from './components/tuner/TunerDisplay';
 import { IntervalTable } from './components/info/IntervalTable';
@@ -15,13 +17,14 @@ import './App.css';
 
 function App() {
   const [selectedKey, setSelectedKey] = useState<NoteName>('C');
+  const [scaleType, setScaleType] = useState<ScaleType>('major');
   const [selectedString, setSelectedString] = useState<GuitarString>(GUITAR_STRINGS[0]);
   const [showInfo, setShowInfo] = useState(false);
 
   // Calcular afinações para todas as cordas na tonalidade atual
   const stringTunings = useMemo(() => {
-    return calculateAllStringTunings(selectedKey);
-  }, [selectedKey]);
+    return calculateAllStringTunings(selectedKey, scaleType);
+  }, [selectedKey, scaleType]);
 
   // Hooks de áudio
   const audioInput = useAudioInput();
@@ -51,6 +54,8 @@ function App() {
       <main className="app-main">
         <section className="tuner-section">
           <KeySelector selectedKey={selectedKey} onKeyChange={setSelectedKey} />
+          
+          <ScaleTypeSelector scaleType={scaleType} onScaleTypeChange={setScaleType} />
           
           <StringSelector
             strings={stringTunings}

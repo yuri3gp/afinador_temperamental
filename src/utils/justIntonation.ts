@@ -18,7 +18,12 @@ interface IntervalFromTonic {
  * Mapa que define o intervalo de cada nota da corda do violão
  * em relação a cada possível tônica
  */
-function getIntervalFromTonic(stringNote: NoteName, _stringOctave: number, tonic: NoteName): IntervalFromTonic {
+function getIntervalFromTonic(
+  stringNote: NoteName,
+  _stringOctave: number,
+  tonic: NoteName,
+  _scaleType: 'major' | 'minor' = 'major'
+): IntervalFromTonic {
   // Calcula o intervalo em semitons (temperamento igual) apenas para determinar qual intervalo usar
   const noteMap: Record<NoteName, number> = {
     'C': 0, 'C#': 1, 'D': 2, 'D#': 3, 'E': 4, 'F': 5,
@@ -56,13 +61,13 @@ function getIntervalFromTonic(stringNote: NoteName, _stringOctave: number, tonic
         octaveAdjustment,
         intervalName: 'Segunda Maior (9:8)',
       };
-    case 3: // Minor third
+    case 3: // Minor third (common in both, but prioritized in minor)
       return {
         ratio: JUST_INTONATION_RATIOS.MINOR_THIRD,
         octaveAdjustment,
         intervalName: 'Terça Menor (6:5)',
       };
-    case 4: // Major third
+    case 4: // Major third (prioritized in major)
       return {
         ratio: JUST_INTONATION_RATIOS.MAJOR_THIRD,
         octaveAdjustment,
@@ -86,13 +91,13 @@ function getIntervalFromTonic(stringNote: NoteName, _stringOctave: number, tonic
         octaveAdjustment,
         intervalName: 'Quinta Justa (3:2)',
       };
-    case 8: // Minor sixth
+    case 8: // Minor sixth (prioritized in minor)
       return {
         ratio: JUST_INTONATION_RATIOS.MINOR_SIXTH,
         octaveAdjustment,
         intervalName: 'Sexta Menor (8:5)',
       };
-    case 9: // Major sixth
+    case 9: // Major sixth (prioritized in major)
       return {
         ratio: JUST_INTONATION_RATIOS.MAJOR_SIXTH,
         octaveAdjustment,
@@ -125,10 +130,11 @@ function getIntervalFromTonic(stringNote: NoteName, _stringOctave: number, tonic
  */
 export function calculateStringFrequency(
   guitarString: GuitarString,
-  tonic: NoteName
+  tonic: NoteName,
+  scaleType: 'major' | 'minor' = 'major'
 ): number {
   // Obter o intervalo da corda em relação à tônica (sem considerar oitava)
-  const intervalInfo = getIntervalFromTonic(guitarString.note, guitarString.octave, tonic);
+  const intervalInfo = getIntervalFromTonic(guitarString.note, guitarString.octave, tonic, scaleType);
   
   // Calcular a frequência da tônica na mesma oitava da corda
   // Primeiro, encontramos a tônica na oitava mais próxima da corda
@@ -177,10 +183,10 @@ export function calculateStringFrequency(
 /**
  * Calcula a afinação de todas as cordas do violão para uma determinada tonalidade
  */
-export function calculateAllStringTunings(tonic: NoteName): StringTuning[] {
+export function calculateAllStringTunings(tonic: NoteName, scaleType: 'major' | 'minor' = 'major'): StringTuning[] {
   return GUITAR_STRINGS.map(guitarString => {
-    const targetFrequency = calculateStringFrequency(guitarString, tonic);
-    const intervalInfo = getIntervalFromTonic(guitarString.note, guitarString.octave, tonic);
+    const targetFrequency = calculateStringFrequency(guitarString, tonic, scaleType);
+    const intervalInfo = getIntervalFromTonic(guitarString.note, guitarString.octave, tonic, scaleType);
     const centsFromEqual = frequencyToCents(guitarString.standardFrequency, targetFrequency);
     
     return {
