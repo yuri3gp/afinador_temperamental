@@ -1,0 +1,102 @@
+.string-selector {
+  margin: 20px 0;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+.string-selector h3 {
+  margin: 0 0 15px 0;
+  color: #333;
+  font-size: 1.2em;
+}
+
+.strings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.string-button {
+  padding: 12px;
+  border: 2px solid #ddd;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.string-button:hover {
+  border-color: #2196F3;
+  background: #f0f8ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.string-button.active {
+  background: #2196F3;
+  color: white;
+  border-color: #2196F3;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+}
+
+.string-number {
+  font-size: 1.5em;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.string-note {
+  font-size: 1.1em;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.string-frequency {
+  font-size: 0.9em;
+  margin-bottom: 4px;
+  font-family: 'Courier New', monospace;
+}
+
+.string-ratio {
+  font-size: 0.85em;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #FF9800;
+}
+
+.string-button.active .string-ratio {
+  color: #FFE082;
+}
+
+.string-interval {
+  font-size: 0.75em;
+  margin-bottom: 4px;
+  opacity: 0.8;
+}
+
+.string-cents {
+  font-size: 0.85em;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.string-cents.sharp {
+  background: #FFEBEE;
+  color: #C62828;
+}
+
+.string-cents.flat {
+  background: #E3F2FD;
+  color: #1565C0;
+}
+
+.string-button.active .string-cents {
+  background: rgba(255, 255, 255, 0.3);
+  color: white;
+}
