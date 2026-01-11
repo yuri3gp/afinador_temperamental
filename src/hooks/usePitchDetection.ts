@@ -21,7 +21,7 @@ export function usePitchDetection({ audioContext, source, isActive }: UsePitchDe
   const analyserRef = useRef<AnalyserNode | null>(null);
   const detectorRef = useRef<PitchDetector<Float32Array> | null>(null);
   const rafIdRef = useRef<number | null>(null);
-  const bufferRef = useRef<Float32Array | null>(null);
+  const bufferRef = useRef<Float32Array<ArrayBuffer> | null>(null);
 
   const detectPitch = useCallback(() => {
     if (!analyserRef.current || !detectorRef.current || !bufferRef.current) {
@@ -29,11 +29,11 @@ export function usePitchDetection({ audioContext, source, isActive }: UsePitchDe
     }
 
     // Obter dados do analisador
-    analyserRef.current.getFloatTimeDomainData(bufferRef.current as Float32Array);
+    analyserRef.current.getFloatTimeDomainData(bufferRef.current!);
 
     // Detectar pitch usando pitchy
     const [frequency, clarity] = detectorRef.current.findPitch(
-      bufferRef.current as Float32Array,
+      bufferRef.current!,
       audioContext!.sampleRate
     );
 
@@ -68,8 +68,9 @@ export function usePitchDetection({ audioContext, source, isActive }: UsePitchDe
     // Conectar source ao analyser
     source.connect(analyser);
     
-    // Criar buffer para dados de áudio
-    const buffer = new Float32Array(analyser.fftSize);
+    // Criar buffer para dados de áudio com tipo explícito
+    const arrayBuffer = new ArrayBuffer(analyser.fftSize * 4);
+    const buffer = new Float32Array(arrayBuffer);
     
     // Criar detector de pitch com threshold de volume mais baixo
     const detector = PitchDetector.forFloat32Array(analyser.fftSize);
