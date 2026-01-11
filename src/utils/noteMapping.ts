@@ -1,7 +1,7 @@
 import type { NoteName } from '../types/notes';
 
 /**
- * Frequência de referência A4 = 440 Hz
+ * Frequência de referência A4 = 440 Hz (padrão)
  */
 export const A4_FREQUENCY = 440;
 
@@ -25,12 +25,12 @@ const NOTE_TO_SEMITONE: Record<NoteName, number> = {
 
 /**
  * Calcula a frequência de uma nota no temperamento igual (12-TET)
- * usando A4 = 440 Hz como referência
+ * usando uma frequência de referência customizável para A4
  */
-export function getNoteFrequency(note: NoteName, octave: number): number {
+export function getNoteFrequency(note: NoteName, octave: number, a4Frequency: number = A4_FREQUENCY): number {
   const semitonesFromC = NOTE_TO_SEMITONE[note];
   const semitonesFromA4 = (octave - 4) * 12 + semitonesFromC - 9; // A está 9 semitons acima de C
-  return A4_FREQUENCY * Math.pow(2, semitonesFromA4 / 12);
+  return a4Frequency * Math.pow(2, semitonesFromA4 / 12);
 }
 
 /**
