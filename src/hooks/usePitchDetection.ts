@@ -17,6 +17,7 @@ export function usePitchDetection({ audioContext, source, isActive }: UsePitchDe
     frequency: 0,
     clarity: 0,
   });
+  const [loudness, setLoudness] = useState<number>(0);
   
   const analyserRef = useRef<AnalyserNode | null>(null);
   const detectorRef = useRef<PitchDetector<Float32Array> | null>(null);
@@ -36,6 +37,14 @@ export function usePitchDetection({ audioContext, source, isActive }: UsePitchDe
       bufferRef.current!,
       audioContext!.sampleRate
     );
+
+    // Calcular loudness (RMS - Root Mean Square)
+    let sum = 0;
+    for (let i = 0; i < bufferRef.current!.length; i++) {
+      sum += bufferRef.current![i] * bufferRef.current![i];
+    }
+    const rms = Math.sqrt(sum / bufferRef.current!.length);
+    setLoudness(Math.min(1, rms * 5)); // Normalizar para 0-1
 
     // Atualizar estado com threshold de confiança mais baixo para maior sensibilidade
     if (clarity > 0.7 && frequency > 0) {
@@ -88,12 +97,25 @@ export function usePitchDetection({ audioContext, source, isActive }: UsePitchDe
     return () => {
       if (rafIdRef.current) {
         cancelAnimationFrame(rafIdRef.current);
+        rafIdRef.current = null;
       }
-      if (analyser) {
-        source.disconnect(analyser);
+      if (analyser && source) {
+        try {
+          source.disconnect(analyser);
+          analyser.disconnect();
+        } catch (e) {
+          // Ignora erro se já estiver desconectado
+        }
       }
+      analyserRef.current = null;
+      detectorRef.current = null;
+      bufferRef.current = null;
     };
   }, [audioContext, source, isActive, detectPitch]);
 
-  return result;
+  return { 
+    ...result, 
+    loudness,
+    analyser: analyserRef.current 
+  };
 }

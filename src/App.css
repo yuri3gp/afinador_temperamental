@@ -1,14 +1,15 @@
 .app {
   min-height: 100vh;
-  background: linear-gradient(to bottom, #f5f7fa 0%, #c3cfe2 100%);
+  background: #1a1a1a;
 }
 
 .app-header {
   text-align: center;
   padding: 40px 20px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #2a2a2a;
   color: white;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid #3a3a3a;
 }
 
 .app-header h1 {
@@ -20,7 +21,8 @@
 .subtitle {
   margin: 0;
   font-size: 1.1em;
-  opacity: 0.95;
+  opacity: 0.8;
+  color: #ccc;
 }
 
 .app-main {
@@ -45,9 +47,9 @@
 .toggle-btn {
   padding: 12px 24px;
   font-size: 1.1em;
-  background: white;
-  border: 2px solid #667eea;
-  color: #667eea;
+  background: #3a3a3a;
+  border: 2px solid #4a4a4a;
+  color: #ccc;
   border-radius: 8px;
   cursor: pointer;
   font-weight: 600;
@@ -55,13 +57,15 @@
 }
 
 .toggle-btn:hover {
-  background: #667eea;
+  background: #4a4a4a;
   color: white;
+  border-color: #5a5a5a;
 }
 
 .toggle-btn.active {
-  background: #667eea;
+  background: #4a4a4a;
   color: white;
+  border-color: #5a5a5a;
 }
 
 .app-footer {

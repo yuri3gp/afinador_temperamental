@@ -6,6 +6,36 @@ import { getNoteFrequency } from './noteMapping';
 import { ratioToCents, frequencyToCents } from './cents';
 
 /**
+ * Determina o ajuste de comma sintônica baseado no tipo de nota (sustenido vs bemol)
+ * Sustenidos vem do círculo de quintas ascendente (mais agudos por uma comma)
+ * Bemóis vem do círculo de quintas descendente (mais graves por uma comma)
+ */
+function getCommaAdjustment(note: NoteName, tonic: NoteName): number {
+  // Vírgula sintônica = 81/80
+  const syntonicComma = 81 / 80;
+  
+  // Identificar se a nota é um sustenido ou bemol
+  const isSharps = ['C#', 'D#', 'F#', 'G#', 'A#'];
+  const isFlats = ['Db', 'Eb', 'Gb', 'Ab', 'Bb'];
+  
+  const isTonicSharp = isSharps.includes(tonic);
+  const isTonicFlat = isFlats.includes(tonic);
+  const isNoteSharp = isSharps.includes(note);
+  const isNoteFlat = isFlats.includes(note);
+  
+  // Se a tônica é sustenido e a nota é bemol, nota fica mais grave
+  if (isTonicSharp && isNoteFlat) {
+    return 1 / syntonicComma;
+  }
+  // Se a tônica é bemol e a nota é sustenido, nota fica mais aguda
+  if (isTonicFlat && isNoteSharp) {
+    return syntonicComma;
+  }
+  // Caso contrário, sem ajuste
+  return 1;
+}
+
+/**
  * Informação sobre o intervalo de uma nota em relação à tônica
  */
 interface IntervalFromTonic {
@@ -25,8 +55,8 @@ function getIntervalFromTonic(
 ): IntervalFromTonic {
   // Calcula o intervalo em semitons (temperamento igual) apenas para determinar qual intervalo usar
   const noteMap: Record<NoteName, number> = {
-    'C': 0, 'C#': 1, 'D': 2, 'D#': 3, 'E': 4, 'F': 5,
-    'F#': 6, 'G': 7, 'G#': 8, 'A': 9, 'A#': 10, 'B': 11,
+    'C': 0, 'C#': 1, 'Db': 1, 'D': 2, 'D#': 3, 'Eb': 3, 'E': 4, 'F': 5,
+    'F#': 6, 'Gb': 6, 'G': 7, 'G#': 8, 'Ab': 8, 'A': 9, 'A#': 10, 'Bb': 10, 'B': 11,
   };
   
   const stringIndex = noteMap[stringNote];
@@ -146,8 +176,8 @@ export function calculateStringFrequency(
   // Calcular a frequência da tônica na mesma oitava da corda
   // Primeiro, encontramos a tônica na oitava mais próxima da corda
   const noteMap: Record<NoteName, number> = {
-    'C': 0, 'C#': 1, 'D': 2, 'D#': 3, 'E': 4, 'F': 5,
-    'F#': 6, 'G': 7, 'G#': 8, 'A': 9, 'A#': 10, 'B': 11,
+    'C': 0, 'C#': 1, 'Db': 1, 'D': 2, 'D#': 3, 'Eb': 3, 'E': 4, 'F': 5,
+    'F#': 6, 'Gb': 6, 'G': 7, 'G#': 8, 'Ab': 8, 'A': 9, 'A#': 10, 'Bb': 10, 'B': 11,
   };
   
   const stringIndex = noteMap[guitarString.note];
@@ -173,6 +203,10 @@ export function calculateStringFrequency(
   // Aplicar a razão do intervalo
   const [numerator, denominator] = intervalInfo.ratio;
   let targetFrequency = tonicFrequency * (numerator / denominator);
+  
+  // Aplicar ajuste de comma sintônica se necessário (diferença entre sustenidos e bemóis)
+  const commaAdjustment = getCommaAdjustment(guitarString.note, tonic);
+  targetFrequency *= commaAdjustment;
   
   // Ajustar se necessário para garantir que estamos na oitava correta
   // A frequência alvo deve estar próxima da frequência padrão da corda

@@ -1,20 +1,21 @@
-.tuner-display {
-  padding: 20px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 12px;
+.tuner-display-modern {
+  background: #3a3a3a;
+  border-radius: 8px;
   color: white;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
 }
 
-.control-buttons {
+.start-screen {
+  padding: 60px 20px;
   text-align: center;
-  margin-bottom: 20px;
 }
 
-.btn-start,
-.btn-stop {
-  padding: 12px 32px;
-  font-size: 1.1em;
+.btn-start-modern {
+  padding: 16px 48px;
+  font-size: 1.2em;
+  background: #4CAF50;
+  color: white;
   border: none;
   border-radius: 8px;
   cursor: pointer;
@@ -22,23 +23,8 @@
   transition: all 0.2s;
 }
 
-.btn-start {
-  background: #4CAF50;
-  color: white;
-}
-
-.btn-start:hover {
+.btn-start-modern:hover {
   background: #45a049;
-  transform: scale(1.05);
-}
-
-.btn-stop {
-  background: #f44336;
-  color: white;
-}
-
-.btn-stop:hover {
-  background: #da190b;
   transform: scale(1.05);
 }
 
@@ -46,158 +32,289 @@
   background: #ffebee;
   color: #c62828;
   padding: 12px;
+  margin: 16px;
   border-radius: 6px;
-  margin-bottom: 20px;
   text-align: center;
   font-weight: 500;
 }
 
-.frequency-display {
+.tuner-content {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 2fr 1fr;
   gap: 20px;
-  margin-bottom: 20px;
   padding: 20px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  backdrop-filter: blur(10px);
+  background: #2a2a2a;
 }
 
-.current-frequency,
-.target-frequency {
+/* Seção Pitch */
+.pitch-section {
+  background: #3a3a3a;
+  border: 1px solid #4a4a4a;
+  border-radius: 6px;
+  padding: 20px;
+}
+
+.section-title {
+  margin: 0 0 16px 0;
+  font-size: 0.9em;
+  font-weight: 600;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cent-meter {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.cent-scale {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  padding: 0 10px;
+}
+
+.cent-mark {
   display: flex;
   flex-direction: column;
   align-items: center;
+  flex: 1;
+}
+
+.cent-tick {
+  width: 1px;
+  height: 12px;
+  background: #666;
+  margin-bottom: 4px;
+}
+
+.cent-mark:nth-child(5) .cent-tick {
+  height: 20px;
+  width: 2px;
+  background: #999;
+}
+
+.cent-label {
+  font-size: 0.75em;
+  color: #999;
+  font-family: monospace;
+}
+
+.cent-needle-container {
+  position: relative;
+  height: 30px;
+  margin-top: 8px;
+}
+
+.cent-needle {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  transition: left 0.15s ease-out;
+}
+
+.needle-pointer {
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 16px solid #ff4444;
+}
+
+.cent-needle.in-tune .needle-pointer {
+  border-top-color: #4CAF50;
+}
+
+.cent-needle.low .needle-pointer {
+  border-top-color: #2196F3;
+}
+
+.cent-needle.high .needle-pointer {
+  border-top-color: #FF9800;
+}
+
+.note-display {
+  text-align: center;
+  margin: 30px 0 10px 0;
+}
+
+.note-name {
+  font-size: 6em;
+  font-weight: bold;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.note-octave {
+  font-size: 3em;
+  font-weight: normal;
+  vertical-align: super;
+  margin-left: 8px;
+  color: #ccc;
+}
+
+.frequency-label {
+  text-align: center;
+  font-size: 1.2em;
+  color: #999;
+  font-family: monospace;
+}
+
+/* Seção Signal */
+.signal-section {
+  background: #3a3a3a;
+  border: 1px solid #4a4a4a;
+  border-radius: 6px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.signal-meter {
+  display: flex;
+  flex-direction: column;
   gap: 8px;
 }
 
-.frequency-display .label {
-  font-size: 0.9em;
-  opacity: 0.9;
-  text-align: center;
-}
-
-.frequency-display .value {
-  font-size: 2em;
-  font-weight: bold;
-  font-family: 'Courier New', monospace;
-}
-
-.status-indicator {
-  text-align: center;
-  padding: 20px;
-  border-radius: 8px;
-  margin-bottom: 20px;
-  transition: background 0.3s, border-color 0.3s;
-  min-height: 120px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
-.status-indicator.idle {
-  background: rgba(255, 255, 255, 0.15);
-}
-
-.status-indicator.in-tune {
-  background: rgba(76, 175, 80, 0.3);
-  border: 2px solid #4CAF50;
-  animation: pulse 1s infinite;
-}
-
-.status-indicator.low {
-  background: rgba(33, 150, 243, 0.3);
-  border: 2px solid #2196F3;
-}
-
-.status-indicator.high {
-  background: rgba(255, 152, 0, 0.3);
-  border: 2px solid #FF9800;
-}
-
-@keyframes pulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.02);
-  }
-}
-
-.status-text {
-  font-size: 1.5em;
-  font-weight: bold;
-  margin-bottom: 8px;
-  min-width: 250px;
-  min-height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cents-deviation {
-  font-size: 1.2em;
-  font-family: 'Courier New', monospace;
-  font-weight: 600;
-  min-width: 100px;
-  min-height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.tuning-meter {
-  padding: 20px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-}
-
-.meter-scale {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 10px;
-  font-size: 0.9em;
-  opacity: 0.8;
+.signal-meter label {
+  font-size: 0.85em;
+  color: #aaa;
 }
 
 .meter-bar {
+  height: 24px;
+  background: #1a1a1a;
+  border-radius: 4px;
+  overflow: hidden;
   position: relative;
-  height: 40px;
-  background: rgba(0, 0, 0, 0.2);
-  border-radius: 20px;
-  overflow: visible;
 }
 
-.meter-center {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 2px;
+.meter-fill {
   height: 100%;
-  background: white;
-  transform: translateX(-50%);
-  opacity: 0.5;
+  transition: width 0.1s ease-out;
+  border-radius: 4px;
 }
 
-.meter-needle {
-  position: absolute;
-  top: 50%;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  transition: left 0.1s ease-out;
-  box-shadow: 0 0 10px currentColor;
+.meter-fill.loudness {
+  background: linear-gradient(to right, #4CAF50, #8BC34A);
 }
 
-.meter-needle::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 20px;
-  height: 20px;
+.meter-fill.clarity {
+  background: linear-gradient(to right, #2196F3, #03A9F4);
+}
+
+/* Settings */
+.settings-section {
+  margin-top: auto;
+}
+
+.key-setting {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.key-setting label {
+  font-size: 0.85em;
+  color: #aaa;
+}
+
+.key-select {
+  padding: 8px 12px;
+  background: #1a1a1a;
+  color: white;
+  border: 1px solid #333;
+  border-radius: 4px;
+  font-size: 0.95em;
+  cursor: pointer;
+  outline: none;
+}
+
+.key-select:hover {
+  background: #252525;
+}
+
+.key-select:focus {
+  border-color: #cddc39;
+}
+
+.a4-setting {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.a4-setting label {
+  font-size: 0.85em;
+  color: #aaa;
+}
+
+.a4-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #1a1a1a;
+  border-radius: 4px;
+}
+
+.a4-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.2em;
+  font-weight: bold;
+  font-family: monospace;
+  outline: none;
+  width: 60px;
+}
+
+.a4-input::-webkit-inner-spin-button,
+.a4-input::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+.a4-unit {
+  color: #999;
+  font-size: 0.9em;
+}
+
+.btn-stop-modern {
+  width: 100%;
+  padding: 12px;
+  font-size: 1em;
+  background: #f44336;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: all 0.2s;
+}
+
+.btn-stop-modern:hover {
+  background: #da190b;
+}
+
+@media (max-width: 768px) {
+  .tuner-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .note-name {
+    font-size: 4em;
+  }
+  
+  .note-octave {
+    font-size: 2em;
+  }
+}
   border-radius: 50%;
   transform: translate(-50%, -50%);
   background: currentColor;

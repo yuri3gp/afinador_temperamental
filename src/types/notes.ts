@@ -1,4 +1,4 @@
-export type NoteName = 'C' | 'C#' | 'D' | 'D#' | 'E' | 'F' | 'F#' | 'G' | 'G#' | 'A' | 'A#' | 'B';
+export type NoteName = 'C' | 'C#' | 'Db' | 'D' | 'D#' | 'Eb' | 'E' | 'F' | 'F#' | 'Gb' | 'G' | 'G#' | 'Ab' | 'A' | 'A#' | 'Bb' | 'B';
 
 export interface Note {
   name: NoteName;
@@ -30,6 +30,9 @@ export const JUST_INTONATION_RATIOS = {
   MINOR_THIRD: [6, 5] as [number, number],
   MINOR_SIXTH: [8, 5] as [number, number],
   MINOR_SEVENTH: [16, 9] as [number, number],
+  
+  // Syntonic comma - diferença entre notas enarmônicas
+  SYNTONIC_COMMA: [81, 80] as [number, number], // ~21.5 cents
 } as const;
 
 export interface IntervalInfo {
