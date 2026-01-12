@@ -1,0 +1,266 @@
+.reference-player {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: #2a2a2a;
+  border-radius: 12px;
+  color: #fff;
+}
+
+.reference-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #404040;
+}
+
+.reference-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.btn-close {
+  background: #404040;
+  border: none;
+  color: #fff;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-close:hover {
+  background: #505050;
+  transform: scale(1.1);
+}
+
+.reference-info {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: #333;
+  border-radius: 8px;
+}
+
+.info-display {
+  display: flex;
+  gap: 2rem;
+}
+
+.info-display p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.info-display strong {
+  color: #4CAF50;
+}
+
+/* Controles de Configuração */
+.reference-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: #333;
+  border-radius: 8px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.control-group label {
+  font-size: 0.9rem;
+  color: #aaa;
+  font-weight: 500;
+}
+
+.control-select {
+  padding: 0.75rem;
+  background: #2a2a2a;
+  border: 2px solid #404040;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.control-select:hover {
+  border-color: #4CAF50;
+}
+
+.control-select:focus {
+  outline: none;
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+.freq-control {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.freq-input {
+  flex: 1;
+  padding: 0.75rem;
+  background: #2a2a2a;
+  border: 2px solid #404040;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+.freq-input:hover {
+  border-color: #4CAF50;
+}
+
+.freq-input:focus {
+  outline: none;
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+.freq-unit {
+  color: #aaa;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Cordas do Violão */
+.guitar-strings-section {
+  margin-bottom: 2rem;
+}
+
+.guitar-strings-section h3 {
+  margin-bottom: 1rem;
+  color: #4CAF50;
+}
+
+.guitar-strings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.string-button {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  border: 2px solid #404040;
+  border-radius: 8px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #fff;
+}
+
+.string-button:hover {
+  background: linear-gradient(135deg, #2a2a2a 0%, #3a3a3a 100%);
+  border-color: #4CAF50;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(76, 175, 80, 0.2);
+}
+
+.string-button:active {
+  transform: translateY(0);
+}
+
+.string-number {
+  font-size: 0.9rem;
+  color: #888;
+  margin-bottom: 0.3rem;
+}
+
+.string-note {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #4CAF50;
+  margin-bottom: 0.3rem;
+}
+
+.string-freq {
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+/* Notas Cromáticas */
+.chromatic-notes-section {
+  margin-top: 2rem;
+}
+
+.chromatic-notes-section h3 {
+  margin-bottom: 1rem;
+  color: #2196F3;
+}
+
+.chromatic-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 0.75rem;
+}
+
+.note-button {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  border: 2px solid #404040;
+  border-radius: 8px;
+  padding: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #fff;
+}
+
+.note-button:hover {
+  background: linear-gradient(135deg, #2a2a2a 0%, #3a3a3a 100%);
+  border-color: #2196F3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(33, 150, 243, 0.2);
+}
+
+.note-button:active {
+  transform: translateY(0);
+}
+
+.note-name-display {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #2196F3;
+  margin-bottom: 0.3rem;
+}
+
+.note-freq-display {
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .reference-player {
+    padding: 1rem;
+  }
+
+  .info-display {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .reference-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .guitar-strings {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+
+  .chromatic-notes {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  }
+}
